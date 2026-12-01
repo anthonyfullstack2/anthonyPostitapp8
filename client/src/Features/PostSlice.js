@@ -12,7 +12,8 @@ const initialState = {
 //----thunk for savePost for saving the user post messages
 export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
   try {
-    const response = await axios.post("http://localhost:3001/savePost", {
+    //const response = await axios.post("http://localhost:3001/savePost", {
+    const response = await axios.post(`${ENV.SERVER_URL}/savePost`, {
       postMsg: postData.postMsg,
       email: postData.email,
     });
@@ -26,7 +27,8 @@ export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
 //----thunk for getting all the documents in the collection posts
 export const getPosts = createAsyncThunk("posts/getPosts", async () => {
   try {
-    const response = await axios.get("http://localhost:3001/getPosts");
+    //const response = await axios.get("http://localhost:3001/getPosts");
+    const response = await axios.get(`${ENV.SERVER_URL}/getPosts`);
     return response.data.posts;
     console.log(response);
   } catch (error) {
@@ -39,7 +41,8 @@ export const likePost = createAsyncThunk("posts/likePost", async (postData) => {
   try {
     //Pass along the URL the postId
     const response = await axios.put(
-      `http://localhost:3001/likePost/${postData.postId}`,
+      //`http://localhost:3001/likePost/${postData.postId}`,
+      `${ENV.SERVER_URL}/likePost/${postData.postId}`,
       {
         userId: postData.userId,
       },
